@@ -1,10 +1,11 @@
 {
-    "name": "mediawiki-js",
-    "displayName": "MediaWiki JavaScript",
+    "name": "mediawiki-intellisense",
+    "displayName": "MediaWiki IntelliSense",
     "description": "IntelliSense for MediaWiki user scripts",
     "version": "1.0.0",
     "publisher": "LuniZunie",
     "author": "LuniZunie",
+    "repository": { "type": "git", "url": "https://github.com/LuniZunie/MediaWiki-IntelliSense.git" },
     "license": "GPL-3.0-or-later",
     "icon": "icon.png",
     "engines": { "vscode": "^1.90.0" },
@@ -24,7 +25,7 @@
             { "command": "mediawiki.setupWorkspace", "title": "Add Types to jsconfig.json", "category": "MediaWiki" }
         ],
         "configuration": {
-            "title": "MediaWiki JavaScript",
+            "title": "MediaWiki IntelliSense",
             "properties": {
                 "mediawiki.enable": {
                     "type": "string",

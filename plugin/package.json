@@ -1,0 +1,8 @@
+{
+    "name": "mediawiki-typescript-plugin",
+    "version": "1.0.0",
+    "description": "Loads the MediaWiki types into TypeScript's language service.",
+    "author": "LuniZunie",
+    "license": "GPL-3.0-or-later",
+    "main": "index.js"
+}

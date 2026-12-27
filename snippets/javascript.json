@@ -1,0 +1,166 @@
+{
+    "MediaWiki user script": {
+        "prefix": "mw-userscript",
+        "description": "User script that waits for modules and the page",
+        "body": [
+            "mw.loader.using([ \"mediawiki.util\", \"mediawiki.api\"$1 ]).then(async () => {",
+            "    await \\$.ready;",
+            "    if (mw.config.get(\"${2|wgAction,wgNamespaceNumber,wgCanonicalSpecialPageName,wgPageName|}\") !== ${3:\"view\"}) return;",
+            "",
+            "    $0",
+            "});"
+        ]
+    },
+    "MediaWiki load modules": {
+        "prefix": "mw-using",
+        "description": "Load ResourceLoader modules",
+        "body": [
+            "mw.loader.using([ \"$1\" ]).then(require => {",
+            "    $0",
+            "});"
+        ]
+    },
+    "MediaWiki API query": {
+        "prefix": "mw-api-query",
+        "description": "Query the action API",
+        "body": [
+            "const { query } = await new mw.Api().get({",
+            "    action: \"query\",",
+            "    prop: \"${1:info}\",",
+            "    titles: ${2:mw.config.get(\"wgPageName\")},",
+            "    formatversion: 2$3",
+            "});",
+            "$0"
+        ]
+    },
+    "MediaWiki API query with continuation": {
+        "prefix": "mw-api-query-all",
+        "description": "Query the action API until there are no more results",
+        "body": [
+            "const api = new mw.Api(), ${1:pages} = [ ];",
+            "for (let next = { }; next;) {",
+            "    const res = await api.get({",
+            "        action: \"query\",",
+            "        list: \"${2:categorymembers}\",",
+            "        ${3:cmtitle: \"${4:Category:Example}\",",
+            "        cmlimit: \"max\"},",
+            "        formatversion: 2,",
+            "        ...next",
+            "    });",
+            "    ${1:pages}.push(...res.query.${2:categorymembers});",
+            "    next = res.continue;",
+            "}",
+            "$0"
+        ]
+    },
+    "MediaWiki API edit": {
+        "prefix": "mw-api-edit",
+        "description": "Edit a page from its current text",
+        "body": [
+            "await new mw.Api().edit(${1:mw.config.get(\"wgPageName\")}, ({ content }) => ({",
+            "    text: ${2:content},",
+            "    summary: \"$3\",",
+            "    minor: ${4|false,true|}",
+            "}));",
+            "$0"
+        ]
+    },
+    "MediaWiki API post with token": {
+        "prefix": "mw-api-post",
+        "description": "Post to the action API with a CSRF token",
+        "body": [
+            "await new mw.Api().postWithToken(\"csrf\", {",
+            "    action: \"$1\",",
+            "    $2",
+            "});",
+            "$0"
+        ]
+    },
+    "MediaWiki portlet link": {
+        "prefix": "mw-portlet",
+        "description": "Add a link to a skin menu",
+        "body": [
+            "const \\$link = mw.util.addPortletLink(\"${1|p-cactions,p-tb,p-personal,p-navigation,p-views|}\", \"#\", \"${2:Label}\", \"${3:ca-example}\", \"${4:Tooltip}\");",
+            "\\$link?.addEventListener(\"click\", evt => {",
+            "    evt.preventDefault();",
+            "    $0",
+            "});"
+        ]
+    },
+    "MediaWiki content hook": {
+        "prefix": "mw-hook",
+        "description": "Run code whenever page content is added",
+        "body": [
+            "mw.hook(\"${1:wikipage.content}\").add(${2:\\$content} => {",
+            "    $0",
+            "});"
+        ]
+    },
+    "MediaWiki notification": {
+        "prefix": "mw-notify",
+        "description": "Show a notification",
+        "body": "mw.notify(\"$1\", { type: \"${2|success,info,warn,error|}\" });$0"
+    },
+    "OOUI process dialog": {
+        "prefix": "mw-ooui-dialog",
+        "description": "OOUI dialog with cancel and submit actions",
+        "body": [
+            "class ${1:Example}Dialog extends OO.ui.ProcessDialog {",
+            "    static static = Object.assign(Object.create(super.static), {",
+            "        name: \"${2:example}\",",
+            "        title: \"${3:Example}\",",
+            "        actions: [",
+            "            { action: \"save\", label: \"${4:Save}\", flags: [ \"primary\", \"progressive\" ] },",
+            "            { label: \"Cancel\", flags: [ \"safe\", \"close\" ] }",
+            "        ]",
+            "    });",
+            "",
+            "    initialize () {",
+            "        super.initialize();",
+            "        this.input = new OO.ui.TextInputWidget();",
+            "        this.content = new OO.ui.PanelLayout({ padded: true, expanded: false });",
+            "        this.content.\\$element.append(new OO.ui.FieldLayout(this.input, { label: \"${5:Text}\", align: \"top\" }).\\$element);",
+            "        this.\\$body.append(this.content.\\$element);",
+            "",
+            "        return this;",
+            "    }",
+            "",
+            "    getActionProcess (action) {",
+            "        if (action !== \"save\") return super.getActionProcess(action);",
+            "",
+            "        return new OO.ui.Process(async () => {",
+            "            $0",
+            "            this.close({ action });",
+            "        });",
+            "    }",
+            "",
+            "    getBodyHeight () { return this.content.\\$element[0].offsetHeight; }",
+            "}",
+            "",
+            "const manager = OO.ui.getWindowManager();",
+            "manager.addWindows([ new ${1:Example}Dialog() ]);",
+            "manager.openWindow(\"${2:example}\");"
+        ]
+    },
+    "Codex Vue app": {
+        "prefix": "mw-codex",
+        "description": "Mount a Vue app that uses Codex",
+        "body": [
+            "mw.loader.using([ \"vue\", \"@wikimedia/codex\" ]).then(require => {",
+            "    const { createMwApp, ref } = require(\"vue\"), { CdxButton } = require(\"@wikimedia/codex\");",
+            "    const \\$root = document.createElement(\"div\");",
+            "    document.querySelector(\"${1:#mw-content-text}\").prepend(\\$root);",
+            "",
+            "    createMwApp({",
+            "        components: { CdxButton },",
+            "        setup () {",
+            "            const count = ref(0);",
+            "",
+            "            return { count };",
+            "        },",
+            "        template: `<cdx-button @click=\"count++\">{{ count }}</cdx-button>`$0",
+            "    }).mount(\\$root);",
+            "});"
+        ]
+    }
+}

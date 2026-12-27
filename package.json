@@ -1,0 +1,61 @@
+{
+    "name": "mediawiki-js",
+    "displayName": "MediaWiki JavaScript",
+    "description": "IntelliSense for MediaWiki user scripts",
+    "version": "1.0.0",
+    "publisher": "LuniZunie",
+    "author": "LuniZunie",
+    "license": "GPL-3.0-or-later",
+    "icon": "icon.png",
+    "engines": { "vscode": "^1.90.0" },
+    "categories": [ "Programming Languages", "Snippets" ],
+    "keywords": [ "mediawiki", "wikipedia", "gadget", "userscript", "ooui" ],
+    "main": "./extension.js",
+    "activationEvents": [ "onLanguage:javascript", "onLanguage:typescript" ],
+    "contributes": {
+        "typescriptServerPlugins": [
+            { "name": "mediawiki-typescript-plugin", "enableForWorkspaceTypeScriptVersions": true }
+        ],
+        "snippets": [
+            { "language": "javascript", "path": "./snippets/javascript.json" },
+            { "language": "typescript", "path": "./snippets/javascript.json" }
+        ],
+        "commands": [
+            { "command": "mediawiki.setupWorkspace", "title": "Add Types to jsconfig.json", "category": "MediaWiki" }
+        ],
+        "configuration": {
+            "title": "MediaWiki JavaScript",
+            "properties": {
+                "mediawiki.enable": {
+                    "type": "string",
+                    "enum": [ "auto", "always", "never" ],
+                    "enumDescriptions": [
+                        "Load the types once a file in the project uses mw, OO or Codex.",
+                        "Load the types in every JavaScript and TypeScript project.",
+                        "Never load the types."
+                    ],
+                    "default": "auto",
+                    "description": "When to load the MediaWiki types."
+                }
+            }
+        }
+    },
+    "scripts": {
+        "build": "node scripts/build.js",
+        "test": "node --test test/plugin.test.js test/snippets.test.js",
+        "package": "node scripts/package.js"
+    },
+    "devDependencies": {
+        "@types/jquery": "^3.5.5",
+        "@types/oojs": "^7.0.7",
+        "@types/oojs-ui": "^0.46.0",
+        "@wikimedia/codex": "^2.6.0",
+        "@vscode/vsce": "^4.1.1",
+        "mediawiki-typescript-plugin": "file:./plugin",
+        "types-mediawiki": "2.2.0",
+        "types-mediawiki-api": "2.2.0",
+        "typescript": "^6.0.3",
+        "typescript7": "npm:typescript@^7.1.2",
+        "vue": "3.5.13"
+    }
+}

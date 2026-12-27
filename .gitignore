@@ -1,3 +1,9 @@
+# MediaWiki extension build output
+plugin/types/
+stage/
+data/
+*.vsix
+
 # Logs
 logs
 *.log
